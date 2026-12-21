@@ -1,0 +1,24 @@
+# Local run with tracing to a Jaeger all-in-one instance.
+# docker compose up --build  ->  API on :8080, Jaeger UI on :16686
+services:
+  shop-api:
+    build:
+      context: .
+      args:
+        APP_VERSION: local
+    ports:
+      - "8080:8080"
+    environment:
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4317
+      OTEL_EXPORTER_OTLP_INSECURE: "true"
+      DEPLOY_ENV: local
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      - jaeger
+
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0
+    ports:
+      - "16686:16686"
