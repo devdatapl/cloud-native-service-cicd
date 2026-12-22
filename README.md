@@ -8,9 +8,13 @@ The service itself is intentionally simple. The point of the repository is
 **how code becomes a trusted, deployable artifact**.
 
 > Part of a portfolio of connected repositories. The image built here is deployed by
-> [`gitops-kubernetes-platform`](../gitops-kubernetes-platform), observed by
-> [`observability-otel-stack`](../observability-otel-stack) and verified at admission
+> [`gitops-kubernetes-platform`](https://github.com/devdatapl/gitops-kubernetes-platform), observed by
+> [`observability-otel-stack`](https://github.com/devdatapl/observability-otel-stack) and verified at admission
 > time by the Kyverno signature policy.
+
+![Output of the checks in cloud-native-service-cicd](docs/images/demo.png)
+
+*From source code to a signed image. From the CI log, shortened.*
 
 ## Pipeline
 
