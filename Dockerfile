@@ -1,13 +1,13 @@
 # syntax=docker/dockerfile:1.7
 
 # ---- build stage: resolve dependencies once, keep compilers out of the runtime image
-FROM python:3.13-slim AS builder
+FROM python:3.15-slim AS builder
 WORKDIR /build
 COPY requirements.txt .
 RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
 
 # ---- runtime stage
-FROM python:3.13-slim AS runtime
+FROM python:3.15-slim AS runtime
 
 ARG APP_VERSION=dev
 ARG GIT_SHA=unknown
